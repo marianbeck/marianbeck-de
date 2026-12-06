@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAP HCM Cheatsheet – Transaktionen, Tabellen, Reports | Marian Beck</title>
+<meta name="description" content="Gesammelte SAP-HCM-Transaktionen, Tabellen und Reports aus der Projektpraxis. Durchsuchbar.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap wide">
+
+  <p class="eyebrow">Cheatsheet</p>
+  <h1>SAP HCM — Transaktionen, Tabellen, Reports</h1>
+  <p class="subtitle">Was ich über die Jahre tatsächlich gebraucht habe, nicht was in der Hilfe steht.</p>
+
+  <p>Gesammelt aus Abrechnungs-, Zeitwirtschafts- und Transitionsprojekten. Die Liste wächst.
+  Fehlt etwas Wichtiges oder stimmt eine Zeile nicht,
+  <a href="mailto:marian@marianbeck.de">schreiben Sie mir</a>.</p>
+
+<p class="back"><a href="../index.html">← Startseite</a></p>
+
+<!-- CS:START -->
+<style>
+  /* Lokal auf dieser Seite: heller Hintergrund, dunklere Hilfsschrift.
+     Alle Farben unten sind mind. 4,5:1 gegen die Hintergrundfarbe bzw. die Tönung. */
+  :root{--bg:#F6F6F3;--cs-muted:#55554E}
+  html,body{background:#F6F6F3}
+  .count, table.cs th{color:var(--cs-muted)}
+  table.cs{font-size:1rem}
+  table.cs th{font-size:.75rem}
+  table.cs td{font-size:1rem}
+  table.cs td.code{font-size:1rem}
+  .views{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.2rem}
+  .view{font-family:var(--mono);font-size:.78rem;padding:.55rem 1rem;cursor:pointer;
+    border:1px solid var(--tc);background:#FFFFFF;color:var(--tc);border-radius:4px}
+  .view.active{background:var(--tb);font-weight:bold}
+  .view span{margin-left:.45rem;font-weight:normal}
+  .pill{display:inline-block;font-family:var(--mono);font-size:.8rem;letter-spacing:.03em;
+    padding:.12rem .5rem;margin:0 .3rem .25rem 0;border:1px solid var(--tc);background:var(--tb);
+    color:var(--tc);white-space:nowrap;border-radius:3px}
+</style>
+  <input class="filter" id="q" type="search" placeholder="Filtern: PA30, Lohnart, Cluster, Buchung …" autocomplete="off" aria-label="Liste filtern">
+  <div class="views"><button type="button" class="view active" data-view="all" style="--tc:#2B4C3F;--tb:#E6EEEA">Alle<span>78</span></button><button type="button" class="view" data-view="reports" style="--tc:#7A3E0A;--tb:#F7EADB">Reports<span>32</span></button><button type="button" class="view" data-view="tabellen" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen<span>22</span></button><button type="button" class="view" data-view="transaktionen" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen<span>18</span></button><button type="button" class="view" data-view="abap" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP<span>3</span></button><button type="button" class="view" data-view="hrforms" style="--tc:#5E5200;--tb:#F5F0CF">HRFORMS<span>2</span></button><button type="button" class="view" data-view="merkmale" style="--tc:#5B2E8F;--tb:#EEE6F8">Merkmale<span>2</span></button></div>
+  <table class="cs" id="t">
+    <thead>
+      <tr><th>Code</th><th>Kurzbeschreibung</th><th>Tags</th></tr>
+    </thead>
+    <tbody>
+      <tr data-tags="reports"><td class="code">RHBEGDA0</td><td>change the start date of Objects (<a href="http://scn.sap.com/thread/1567464" target="_blank" rel="noopener">http://scn.sap.com/thread/1567464</a>)</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPCDTFD0</td><td>Kennzeichen Überweisung löschen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUCTF00</td><td>Attribute von Schemen und Regeln ändern</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">BAUP</td><td>BLZ-Datei einspielen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="merkmale"><td class="code">Merkmal DTXAM</td><td>Lohnsteuerbescheinigung nach Austrittsmonat</td><td><span class="pill" style="--tc:#5B2E8F;--tb:#EEE6F8">Merkmale</span></td></tr>
+      <tr data-tags="reports"><td class="code">RSBDCSUB</td><td>Batch Input Mappen einplanen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RLMON_ICONS_DISPLAY</td><td></td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SE95</td><td>Modification Browser</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="abap"><td class="code">FB POPUP_TO_DISPLAY_TEXT</td><td></td><td><span class="pill" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T5D10</td><td>SV-Schätzlauf</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPCS0000</td><td>Scheduler für paralleles Ausführen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RSVARENT</td><td>Schutz von Varianten aufheben</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">TSLE4</td><td>SAP Betriebssystem</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">RZ11</td><td>Parameter für Autologout</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SM49</td><td>externes Kommando</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUCTX00</td><td>Standardregel wiederherstellen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUMKG00</td><td>Alle Merkmale aktivieren</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPU12W0S</td><td>Backup T512W</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPLINFC0</td><td>Alle Infotypen einer Personalnummer</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPCIP_DOCUMENT_ANALYSE</td><td>Buchung ins Rechnungswesen Analyse</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T549D</td><td>Tabelle aller Merkmale</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SMOD - PBAS0001</td><td>kundeneigene Vorschlagswerte</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SM50</td><td>Job abbrechen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SO36</td><td>automatisches Weiterleiten SAP-Mail</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUSVHD1</td><td>Test B2A</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">PCBURZDE0</td><td>modifizierte variable Argumente in Schemen und Regeln</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">TSTC</td><td>Zuordnung Transaktion &lt;&gt; Report Tabelle</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T5D16</td><td>Ausgleich der Minusbeträge der Krankenkassen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T546A</td><td>Gruppierung Mitarbeiterkreise für Rechenregel</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUSTGD0</td><td>Aktualsierung PLZ</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_513A_B</td><td>Sachbearbeiter Bescheinigungswesen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">PPOIX</td><td>Buchungstabelle</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">HRPY_RGDIR</td><td>Abrechnungsergebnisse auswerten</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RSUSR200</td><td>Liste aller Benutzer mit Sperrgrund</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports transaktionen"><td class="code">RPUFRM00</td><td>kopiert HR-Formulare von 000 nach Kundenmandant</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPTPDOC0</td><td>Überleitung Leistungsverrechnung</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RSTXFDEL</td><td>Modifizierte Formulare zurücksetzen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T52DZ</td><td>Zuordnung Musterlohnart Kundenlohnart</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">NRIV</td><td>Nummernkreisintervalle</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPIPSR00</td><td>Stufensprung IT 0008</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SWI1</td><td>Workflow Items bearbeiten</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T77UA</td><td>Strukturelle Berechtigungen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_T5DRC</td><td>BVV Vertragsmodelle</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SWUE</td><td>Workflowitem manuell anstoßen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">CG3Y</td><td>Upload Files to Application Server</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T582A</td><td>Rückrechnungsrelevanz von Infotypen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">REGUH</td><td>Tabelle mit allen Überweisungen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T042E</td><td>Absender für DTA Begleitzettel</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T5D0I</td><td>Fiktivlaufsteuerung</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SWWWIHEAD</td><td>Status Workflowitem</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPRTLOCK</td><td>Reisemanagement Sperren:</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">SE16N EDIT</td><td></td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">FPB_PERSPARM</td><td>Tabelle Reisekosten Zuordnung Genehmiger</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">ST01</td><td>Authorization Trace</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">AL01</td><td>all users logged on</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUDPBD0</td><td>DEÜV START</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUTX8D0</td><td>LSTB testen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">RPUTRBK0</td><td>IT 3 bearbeiten</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">OY17</td><td>Digits per field per country in IT0009</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T569R</td><td>Modifier for determining earliest recalc</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RHRHDL00</td><td>OM Objekte inkl. Hierarchie löschen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="abap"><td class="code">LSMW Routine</td><td>Zeichen ersetzen</td><td><span class="pill" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUTX7D0</td><td>Elster testen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPTQTA10</td><td>Abwesenheitskontingente generieren</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPDLGA20</td><td>Lohnartenverwendung</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T52CE</td><td>Personalrechenregel</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SP11</td><td>Temse Objekt Details</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="abap"><td class="code">ALT+255</td><td>Leerzeichen in ABAP</td><td><span class="pill" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_551C_B</td><td>Bewertungsklasse Periodenarbeitszeitplan</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RSTXFDEL</td><td>Formulare SE71 löschen auch bei Transport</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="hrforms"><td class="code">BTCAUX05</td><td>Suche zu einer Spoolnummer den Job, der den Spool erzreugt hat</td><td><span class="pill" style="--tc:#5E5200;--tb:#F5F0CF">HRFORMS</span></td></tr>
+      <tr data-tags="hrforms"><td class="code">SAP-Note 2255528</td><td>Ungewollter Seitenvorschub</td><td><span class="pill" style="--tc:#5E5200;--tb:#F5F0CF">HRFORMS</span></td></tr>
+      <tr data-tags="reports"><td class="code">RSWBOSOS</td><td>Status von Aufträgen ändern</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUCCOSE</td><td>Quelltext in Rechenregeln abfragen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPRAPA00</td><td>Erzeuge Vendor aus HR-Daten</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="merkmale"><td class="code">PBCHO</td><td>Optionen in RPCALCD0 für Payslip</td><td><span class="pill" style="--tc:#5B2E8F;--tb:#EEE6F8">Merkmale</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">RPUCRR00</td><td>IT 3 bearbeiten</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPRTULOC</td><td>Reisemanagement  Entsperren</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+    </tbody>
+  </table>
+  <p class="count" id="c"></p>
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var count = document.getElementById('c');
+  var rows = [].slice.call(document.querySelectorAll('#t tbody tr'));
+  var views = [].slice.call(document.querySelectorAll('.view'));
+  var view = 'all';
+  function inView(r) {
+    return view === 'all' || r.getAttribute('data-tags').split(' ').indexOf(view) !== -1;
+  }
+  function render() {
+    var term = q.value.trim().toLowerCase(), shown = 0, possible = 0;
+    rows.forEach(function (r) {
+      var v = inView(r);
+      if (v) possible++;
+      var hit = v && (!term || r.textContent.toLowerCase().indexOf(term) !== -1);
+      r.classList.toggle('hide', !hit);
+      if (hit) shown++;
+    });
+    views.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-view') === view);
+    });
+    count.textContent = shown + ' von ' + possible + ' Einträgen';
+  }
+  views.forEach(function (b) {
+    b.addEventListener('click', function () {
+      view = b.getAttribute('data-view');
+      render();
+    });
+  });
+  q.addEventListener('input', render);
+  render();
+})();
+</script>
+  <!-- CS:END -->
+</body>
+</html>

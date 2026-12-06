@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAP HCM Digest – 06.12.2026</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FAFAF8;--text:#1A1A18;--muted:#7A7A72;--accent:#2B4C3F;--rule:#DDDDD8;--mono:'Courier New',Courier,monospace}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;padding:3rem 1.5rem;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:normal;line-height:1.15;letter-spacing:-.02em;margin-bottom:.5rem}
+h2{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:normal;margin:2.5rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+.subtitle{color:var(--muted);font-style:italic;margin-bottom:2rem}
+hr{border:none;border-top:1px solid var(--rule);margin:2rem 0}
+.item{margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--rule)}
+.item:last-of-type{border-bottom:none}
+.item h3{font-size:1.3rem;font-weight:bold;margin-bottom:.5rem;line-height:1.3}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:.5rem}
+.item p{font-size:.98rem;margin-bottom:.5rem}
+.src{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+a{color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none;padding-bottom:1px}
+a:hover{opacity:.7}
+.list a{display:block;border:none;padding:.4rem 0;border-bottom:1px solid var(--rule)}
+.back{font-family:var(--mono);font-size:.8rem;margin-top:3rem;display:inline-block}
+footer{margin-top:3rem;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Newsletter · 06.12.2026</p>
+
+<h1>SAP HCM &amp; SuccessFactors – Digest</h1>
+<p class="subtitle">Woche vom 06.12.2026</p>
+<hr>
+<h2>Sicherheit</h2>
+<div class="item">
+<h3>NSA drängt auf Post-Quanten-Kryptografie – S/4HANA unterstützt den hybriden Schlüsselaustausch bereits</h3>
+<p class="tag">Modul: Sicherheit / Basis (S/4HANA, ABAP)</p>
+<p>Die NSA hat am 02.12.2026 dazu aufgerufen, den Umstieg auf Post-Quanten-Kryptografie (PQC) zu beschleunigen, nachdem KI-Unternehmen Schwächen in aktuell genutzten Verfahren gemeldet haben. Die Details dazu sind nicht öffentlich. SAP S/4HANA bietet laut SAP seit Kryptobibliothek 8.6.2 einen hybriden Schlüsselaustausch (X25519MLKEM768) in TLS 1.3; er greift automatisch, sobald Bibliothek und Kernel passen. Drittanbieter-Verbindungen können Anpassungen brauchen.</p>
+<p><a href="https://community.sap.com/t5/technology-blog-posts-by-sap/quantum-safe-by-default-how-sap-s-4hana-closes-the-door-on-harvest-now/ba-p/14498058">SAP-Blog: Quantum-Safe by Default (S/4HANA)</a></p>
+<p class="src">Quelle: SAP Community (SAP-Blog), SAPinsider (04.12.2026) mit Bezug auf die NSA-Mitteilung vom 02.12.2026</p>
+</div>
+<div class="item">
+<h3>Nächster SAP Security Patch Day am 08.12.2026</h3>
+<p class="tag">Modul: Sicherheit / ABAP-Basis, On-Prem HCM</p>
+<p>SAP veröffentlicht am Dienstag, 08.12.2026, den nächsten monatlichen Security Patch Day. Der November-Termin brachte 35 neue Security Notes, darunter vier CVSS-10-Lücken in ICM, Web Dispatcher, Gateway und SAML2 (bereits im Digest vom 30.11. behandelt). Für On-Prem-HCM auf ABAP-Basis ist der Termin für die Patch-Planung relevant.</p>
+<p><a href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html">SAP Security Notes &amp; News</a></p>
+<p class="src">Quelle: SAP Support Portal (Termine 2026); November-Details: SAP Support Portal und SAPinsider</p>
+</div>
+<h2>Weitere Meldungen</h2>
+<div class="item">
+<h3>Variable Pay: 360-Tage-Proration mit Custom Fields umsetzen</h3>
+<p class="tag">Modul: Compensation / Variable Pay</p>
+<p>Variable Pay in SuccessFactors prorationiert standardmäßig nach Kalendertagen. Ein Praxisbeitrag zeigt, wie ein Kunde mit 360-Tage-Jahr (30-Tage-Monate) über Assignment-Level Custom Fields (ALCF) und die Funktion dateDiff eine eigene Bonuslogik abbildet. Relevant bei Kundenanforderungen an abweichende Proration.</p>
+<p><a href="https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/implementing-custom-30-360-proration-in-sap-successfactors-variable-pay/ba-p/14531427">Blog-Beitrag lesen</a></p>
+<p class="src">Quelle: SAP Community (HCM-Blog von SAP), 01.12.2026</p>
+</div>
+<div class="item">
+<h3>Rotierende Führungskräfte im Compensation-Prozess</h3>
+<p class="tag">Modul: Compensation / Employee Central</p>
+<p>Wenn sich zwei Führungskräfte ein Team im Schichtbetrieb teilen, lässt sich das in SuccessFactors Compensation ohne Umbau der Organisation abbilden. Der Beitrag beschreibt die Kombination aus Line Manager, Matrix Manager und Second Manager sowie Route Maps mit Collaboration-Schritten. Die Lösung hält die Berichtslinie stabil.</p>
+<p><a href="https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/managing-rotational-managers-in-sap-successfactors-compensation/ba-p/14531426">Blog-Beitrag lesen</a></p>
+<p class="src">Quelle: SAP Community (HCM-Blog von SAP), 30.11.2026; Spiegelung: Saptix (30.11.2026)</p>
+</div>
+<div class="item">
+<h3>Zeitblatt-Freigaben in tagesbasierte Zeitkonten übernehmen</h3>
+<p class="tag">Modul: Time &amp; Attendance / Time Tracking</p>
+<p>Standard-SuccessFactors überträgt Zeitblatt-Freigaben nicht in Permanent Time Accounts mit Einheit Tage. Ein Community-Beitrag beschreibt eine Eigenlösung mit Time Valuations, einem Custom-MDF-Objekt (OnSave-Business-Rule) und Integration-Center-Jobs. Dadurch fließen nur freigegebene Stunden als Saldo ins Zeitkonto.</p>
+<p><a href="https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/toil-til-approved-time-sheet-hours-to-permanent-time-account-days-in-sap/ba-p/14531415">Blog-Beitrag lesen</a></p>
+<p class="src">Quelle: SAP Community (HCM-Blog von SAP), 29.11.2026; Meldung über HRDay</p>
+</div>
+
+
+<a class="back" href="../">← Alle Ausgaben</a>
+
+<footer>Marian Beck · SAP HCM Consulting · <a href="mailto:marian@marianbeck.de">marian@marianbeck.de</a></footer>
+</div>
+</body>
+</html>
