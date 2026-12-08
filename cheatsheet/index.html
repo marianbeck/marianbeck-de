@@ -6,6 +6,19 @@
 <title>SAP HCM Cheatsheet – Transaktionen, Tabellen, Reports | Marian Beck</title>
 <meta name="description" content="Gesammelte SAP-HCM-Transaktionen, Tabellen und Reports aus der Projektpraxis. Durchsuchbar.">
 <link rel="stylesheet" href="../assets/site.css">
+<style id="cs-nav">
+  /* Tagleiste bleibt beim Scrollen oben kleben */
+  .views{position:sticky;top:0;z-index:20;background:#F6F6F3;margin:0 0 1.2rem;
+    padding:.6rem 0;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
+  /* Nach-oben-Knopf */
+  #cs-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:30;font-family:var(--mono);font-size:.8rem;
+    padding:.55rem .9rem;border:1px solid #2B4C3F;background:#2B4C3F;color:#FFFFFF;border-radius:4px;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:0;visibility:hidden;
+    transition:opacity .2s, visibility .2s}
+  #cs-top.show{opacity:1;visibility:visible}
+  #cs-top:focus-visible{outline:2px solid #2B4C3F;outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){#cs-top{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap wide">
@@ -41,7 +54,7 @@
     color:var(--tc);white-space:nowrap;border-radius:3px}
 </style>
   <input class="filter" id="q" type="search" placeholder="Filtern: PA30, Lohnart, Cluster, Buchung …" autocomplete="off" aria-label="Liste filtern">
-  <div class="views"><button type="button" class="view active" data-view="all" style="--tc:#2B4C3F;--tb:#E6EEEA">Alle<span>78</span></button><button type="button" class="view" data-view="reports" style="--tc:#7A3E0A;--tb:#F7EADB">Reports<span>32</span></button><button type="button" class="view" data-view="tabellen" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen<span>22</span></button><button type="button" class="view" data-view="transaktionen" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen<span>18</span></button><button type="button" class="view" data-view="abap" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP<span>3</span></button><button type="button" class="view" data-view="hrforms" style="--tc:#5E5200;--tb:#F5F0CF">HRFORMS<span>2</span></button><button type="button" class="view" data-view="merkmale" style="--tc:#5B2E8F;--tb:#EEE6F8">Merkmale<span>2</span></button></div>
+  <div class="views"><button type="button" class="view active" data-view="all" style="--tc:#2B4C3F;--tb:#E6EEEA">Alle<span>173</span></button><button type="button" class="view" data-view="tabellen" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen<span>73</span></button><button type="button" class="view" data-view="transaktionen" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen<span>52</span></button><button type="button" class="view" data-view="reports" style="--tc:#7A3E0A;--tb:#F7EADB">Reports<span>42</span></button><button type="button" class="view" data-view="abap" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP<span>3</span></button><button type="button" class="view" data-view="hrforms" style="--tc:#5E5200;--tb:#F5F0CF">HRFORMS<span>2</span></button><button type="button" class="view" data-view="merkmale" style="--tc:#5B2E8F;--tb:#EEE6F8">Merkmale<span>2</span></button></div>
   <table class="cs" id="t">
     <thead>
       <tr><th>Code</th><th>Kurzbeschreibung</th><th>Tags</th></tr>
@@ -55,7 +68,7 @@
       <tr data-tags="reports"><td class="code">RSBDCSUB</td><td>Batch Input Mappen einplanen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
       <tr data-tags="reports"><td class="code">RLMON_ICONS_DISPLAY</td><td></td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
       <tr data-tags="transaktionen"><td class="code">SE95</td><td>Modification Browser</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
-      <tr data-tags="abap"><td class="code">FB POPUP_TO_DISPLAY_TEXT</td><td></td><td><span class="pill" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP</span></td></tr>
+      <tr data-tags="abap"><td class="code">POPUP_TO_DISPLAY_TEXT</td><td>Funktionsbaustein</td><td><span class="pill" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP</span></td></tr>
       <tr data-tags="tabellen"><td class="code">T5D10</td><td>SV-Schätzlauf</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
       <tr data-tags="reports"><td class="code">RPCS0000</td><td>Scheduler für paralleles Ausführen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
       <tr data-tags="reports"><td class="code">RSVARENT</td><td>Schutz von Varianten aufheben</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
@@ -108,7 +121,6 @@
       <tr data-tags="transaktionen"><td class="code">OY17</td><td>Digits per field per country in IT0009</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
       <tr data-tags="tabellen"><td class="code">T569R</td><td>Modifier for determining earliest recalc</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
       <tr data-tags="reports"><td class="code">RHRHDL00</td><td>OM Objekte inkl. Hierarchie löschen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
-      <tr data-tags="abap"><td class="code">LSMW Routine</td><td>Zeichen ersetzen</td><td><span class="pill" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP</span></td></tr>
       <tr data-tags="reports"><td class="code">RPUTX7D0</td><td>Elster testen</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
       <tr data-tags="reports"><td class="code">RPTQTA10</td><td>Abwesenheitskontingente generieren</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
       <tr data-tags="reports"><td class="code">RPDLGA20</td><td>Lohnartenverwendung</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
@@ -125,6 +137,102 @@
       <tr data-tags="merkmale"><td class="code">PBCHO</td><td>Optionen in RPCALCD0 für Payslip</td><td><span class="pill" style="--tc:#5B2E8F;--tb:#EEE6F8">Merkmale</span></td></tr>
       <tr data-tags="transaktionen"><td class="code">RPUCRR00</td><td>IT 3 bearbeiten</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
       <tr data-tags="reports"><td class="code">RPRTULOC</td><td>Reisemanagement  Entsperren</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RFBIKR00</td><td>Batch Input Sessions</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">BCS_EXAMPLE_8</td><td>Spool Request as PDF via BCS (example)</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RBDSECOS</td><td>Send Cost Centers to HR</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RH_SFI_SYNCHRONIZE_EMPL_DATA</td><td>SuccessFactors Interface</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPUPAV00</td><td>IT0003 VIEKN ändern</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPCDTBX0</td><td>DTA Vorprogramm für externe Überweisung</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">/UI2/INVALIDATE_CLIENT_CACHES</td><td>Benutzerspezifisch cache invalidieren</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPABRI00</td><td>Abrechnungsinfotypen schreiben</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RPU46CX_CENTRAL_PERSON_ONLINE</td><td>Create new CP</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="reports"><td class="code">RC1_IDOC_SET_STATUS</td><td>IDOC Status ändern</td><td><span class="pill" style="--tc:#7A3E0A;--tb:#F7EADB">Reports</span></td></tr>
+      <tr data-tags="abap"><td class="code">SUSR_USER_AUTH_FOR_OBJ_GET</td><td>Get auth object details</td><td><span class="pill" style="--tc:#7A1F57;--tb:#F6E4EF">ABAP</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">HRUS_D2</td><td>Vertretungsregel ESS/MSS</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">VV_T799BCFT</td><td>Kundeneigene Formulare DEÜV und LSTB</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">LFA1</td><td>Vendor Master</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">LFB1</td><td>Vendor Email Address</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T596X/LST2</td><td>Summenlohnarten für LSTB</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">CEPC</td><td>Profit Centers</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">EDMSG</td><td>IDOC Message Types</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">COBK</td><td>Belege Statistische Kennzahlen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_T100C</td><td>Message Control per ser and error message</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T500L_CUST</td><td>If countries are missing in SM30 when opening a table</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_TBCA_RTW_LINK</td><td>BCM Freigabe</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">TBTCP</td><td>Job steps (SM37)</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">BUT000</td><td>Business Partners</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_HRSFI_SCEN_VAR</td><td>Varianten für SuccessFactors Extraktion</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">CATSDB</td><td>CATS Datenbank</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">BDCP2</td><td>Änderungszeiger</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">UGR05</td><td>User Parameter</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_T77PAD_GENDER</td><td>Geschlecht</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">CATSCO</td><td>Transfer CATS-Stunden (Transaktion?)</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">THOC</td><td>Feiertagskalender</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">PTREQ_HEADER</td><td>Verknüpfung über ITEM_LIST_ID</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">PTREQ_ATTABSDATA</td><td>Workflow Inhalte</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">PTREQ_ITEMS</td><td>Verknüpfung über ITEM_INS</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T552A</td><td>Generierte Arbeitszeitpläne</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_THVNAVFIELDS_C</td><td>Fiori:Feld ausblenden in Mein Team</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">HRSFI_D_ERR_LOG</td><td>SF Interface error log</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_HRSFI_PARAMS</td><td>Activate Odata/SFAPI interface</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_T599F</td><td>Zulässige Selektionen in Report</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T599C</td><td>Zusätzliche Selektionen wir Suchhilfe auf Selektionsbildschirm</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_TFPM042VA</td><td>Verwendungsweck anpassen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">/UI2/V_SEMOBJC</td><td>Semantisches Objekt anlegen für Fiori</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">WDY_CONFIG_COMPT</td><td>Fiori Übersetzung Mandantenübergreifend</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">WDY_CONF_USERT2</td><td>Fiori Übersetzung mandantenabhängig</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_T77TMCCAREERLV</td><td>Career Type and Level</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">SNAP</td><td>Kurzdumps ST22</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_TWPC_ORGVW</td><td>OADP View Ids für Teamkalender</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">TOAHR</td><td>Tabelle mit eAkte Dokumenten</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_T521B</td><td>Empfängerschlüssel für Erstattung AAG</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_TKA03_T</td><td>Pflege Funktionszkennzeichen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T5D1L</td><td>Daten für die Beitragsabführung KK (alternative Betriebsnummer)</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">HRT1222</td><td>Zuordnung des Approval Levels in HRP1222</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">BUT1000</td><td>Business Partner Rollen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">PD3DSFZ</td><td>DEÜV Fehlzeit</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">HRP1222</td><td>Der zugeordnete Wert steht in HRT1222</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T596M</td><td>Teilapplikation SVEV für Empfängerkonto AAG Erstattung</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">USR21</td><td>Usertabelle mit Zuordnung EE BP</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">ADCP</td><td>Adressdaten Benutzer</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">ADR2</td><td>Business Partner Adressdaten</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">BUT050</td><td>Mapping CP-BP und EP-BP</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">T582L</td><td>Infotypen Ländern zuordnen</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="tabellen"><td class="code">V_T042E</td><td>Zahlweg pro Buchungskreis + Absender auf Formular (bzw. In Datei)</td><td><span class="pill" style="--tc:#1E4D8C;--tb:#E3ECF8">Tabellen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">PRAA</td><td>Kreditoren aus HR anlegen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">BP</td><td>Business Partner</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">FK03</td><td>Vendor in ECC</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SM12</td><td>Sperreinträge</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">KE53</td><td>Profit Center</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">KB31N</td><td>Statistische Kennzahlen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">T77TR</td><td>Verbindungen in CRM schützen vor Überschreiben durch IDOC. Sollte keine CP Einträge haben</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">WE20</td><td>ALE Partnervereinbarungen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SM58</td><td>IDOC Status RFC</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SWDD</td><td>Workflow-Builder</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">BD79</td><td>ALE Umsetzungsregeln</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">STAUTHTRACE</td><td>Berechtigungstrace</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SE51</td><td>Screenpainter</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">OOCU_RESP</td><td>BCM Customizing Zuständigkeiten (91000002/BNK_INI_01_01_01 +  91000003/BNK_INI_01_01_03)</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">FILE</td><td>Default Pfade für B2A usw.</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SWFVISU</td><td>Portal Aufgaben Visualisierung</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">S_ALR_87013611</td><td>Buchung Personalkostenplanung</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">BD97</td><td>RFC-Destination für Verbuchung</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">/UI2/FLPD_CUST</td><td>Fiori Launchpad Designer</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">/UI2/FLP_DEL_PERS</td><td>Benutzereinstellungen zurücksetzen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">/UI2/NWBC_CFG_CUST</td><td>NWBC-Konfiguration (Default Theme u.ä.)</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">WE21</td><td>ALE Empfängerport</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">RMPS_SET_SUBSTITUTE</td><td>Vertreter pflegen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SO10</td><td>Texte bearbeiten (IT0128) Text-ID HR_G</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SE54</td><td>Pflegedialog anlegen für SM30</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SFW5</td><td>Business Functions aktivieren</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SWWL</td><td>Workitems löschen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SNUM</td><td>Nummernkreise pflegen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SCC1N</td><td>Transport zwischen Mandanten</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">WE30</td><td>IDOC Customizing</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">PR10</td><td>Nummernkreise Reisemanagement</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SMLT</td><td>Installierte Sprachen</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">SQVI</td><td>SQL Quick View</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
+      <tr data-tags="transaktionen"><td class="code">GGB1</td><td>Kostenstellen Substitution</td><td><span class="pill" style="--tc:#1F5C44;--tb:#E2F1EA">Transaktionen</span></td></tr>
     </tbody>
   </table>
   <p class="count" id="c"></p>
@@ -163,5 +271,18 @@
 })();
 </script>
   <!-- CS:END -->
+<button id="cs-top" type="button" aria-label="Zurück nach oben">↑ Nach oben</button>
+<script>
+(function () {
+  var btn = document.getElementById('cs-top');
+  function update() { btn.classList.toggle('show', window.scrollY > 400); }
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
 </body>
 </html>
